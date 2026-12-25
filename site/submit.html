@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit your game — UPM Game Jams</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">UPM</span>
+      <span class="brand-text">Game Jams</span>
+    </a>
+    <nav class="year-tabs" aria-label="Years">
+      <a class="tab" href="index.html">Gallery</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="index.html">Back to gallery</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Submit your game</h1>
+      <p>Fill in the form and press <strong>Create GitHub Issue</strong>. You need a free GitHub account. Then <strong>drag &amp; drop your screenshots</strong> into the issue and submit it. The course staff reviews the automatic pull request and merges it to publish your game.</p>
+    </section>
+
+    <form class="form" id="submit-form">
+      <label class="field">
+        <span>Game title *</span>
+        <input type="text" id="f-title" required maxlength="120" placeholder="e.g. Neon Runner" />
+      </label>
+      <label class="field">
+        <span>Author(s) *</span>
+        <input type="text" id="f-author" required maxlength="200" placeholder="e.g. Ana Pérez, Luis Gómez" />
+      </label>
+      <label class="field">
+        <span>Year</span>
+        <select id="f-year"></select>
+      </label>
+      <label class="field">
+        <span>Description</span>
+        <textarea id="f-desc" rows="5" maxlength="2000" placeholder="What is the game about? Genre, mechanics, tools used…"></textarea>
+      </label>
+      <label class="field">
+        <span>YouTube video link</span>
+        <input type="url" id="f-youtube" placeholder="https://www.youtube.com/watch?v=…" />
+      </label>
+      <label class="field">
+        <span>Download link</span>
+        <input type="url" id="f-download" placeholder="https://itch.io/… or direct .zip link" />
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-accent">Create GitHub Issue</button>
+        <span class="form-hint">This opens a pre-filled issue on GitHub. Attach your images there (drag &amp; drop), then press “Submit new issue”.</span>
+      </div>
+    </form>
+
+    <section class="preview">
+      <h2>Issue preview</h2>
+      <pre id="preview-body">(fill the form to preview)</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Game Development &amp; AI — UPM</span>
+    <a href="index.html">Gallery</a>
+    <a href="https://github.com/jesusmayor/UPMGameJams" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="assets/js/submit.js"></script>
+</body>
+</html>

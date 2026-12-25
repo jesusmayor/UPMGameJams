@@ -1,0 +1,8 @@
+{
+  "title": "Welcome to UPM Game Jams",
+  "author": "Course staff",
+  "description": "This is a sample entry showing the structure of a game listing. Each game lives in games/<year>/<slug>/ with a meta.json (title, author, description, youtube, download, images) and an assets/ folder for images. Edit meta.json by hand or let the submission workflow create it for you.",
+  "youtube": "",
+  "download": "",
+  "images": []
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPM Game Jams — Student Games</title>
+  <meta name="description" content="Gallery of video game projects by students of Game Development & AI at UPM." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">UPM</span>
+      <span class="brand-text">Game Jams</span>
+    </a>
+    <nav class="year-tabs" id="year-tabs" aria-label="Years"></nav>
+    <div class="nav-actions">
+      <input type="search" id="search" class="search" placeholder="Search games…" aria-label="Search games" />
+      <a class="btn btn-accent" href="submit.html">Submit your game</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Student Game Projects</h1>
+      <p>Games built by students of <strong>Game Development &amp; Artificial Intelligence</strong>. Pick a year, scroll, and open a game to see screenshots, videos and downloads.</p>
+    </section>
+
+    <section class="grid" id="game-grid" aria-live="polite"></section>
+
+    <p class="empty" id="empty-state" hidden>No games found for this year yet.</p>
+  </main>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <div class="modal-media">
+          <div class="modal-video" id="modal-video" hidden></div>
+          <img class="modal-img" id="modal-img" alt="" hidden />
+          <div class="modal-thumbs" id="modal-thumbs"></div>
+          <div class="modal-placeholder" id="modal-placeholder" hidden>No media yet</div>
+        </div>
+        <div class="modal-info">
+          <p class="modal-year" id="modal-year"></p>
+          <h2 id="modal-title"></h2>
+          <p class="modal-author" id="modal-author"></p>
+          <p class="modal-desc" id="modal-desc"></p>
+          <a class="btn btn-accent" id="modal-download" target="_blank" rel="noopener" hidden>Download</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Game Development &amp; AI — UPM</span>
+    <a href="submit.html">Submit your game</a>
+    <a href="https://github.com/jesusmayor/UPMGameJams" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
