@@ -1,0 +1,14 @@
+{
+  "title": "Pixel Racer",
+  "author": "Marta Ruiz",
+  "description": "A puzzle game built with Godot 4. Made during the final jam of the course.",
+  "youtube": "https://www.youtube.com/watch?v=DEMO026xx",
+  "download": "https://example.com/downloads/pixel-racer.zip",
+  "images": [
+    "assets/pixel-racer-1.png",
+    "assets/pixel-racer-2.png",
+    "assets/pixel-racer-3.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 126
+}

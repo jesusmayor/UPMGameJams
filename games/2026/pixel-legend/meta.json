@@ -1,0 +1,14 @@
+{
+  "title": "Pixel Legend",
+  "author": "Andrés Rubio",
+  "description": "A roguelite built with Godot 5. Features procedural levels and gamepad support.",
+  "youtube": "",
+  "download": "https://example.com/downloads/pixel-legend.zip",
+  "images": [
+    "assets/pixel-legend-1.png",
+    "assets/pixel-legend-2.png",
+    "assets/pixel-legend-3.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 135
+}

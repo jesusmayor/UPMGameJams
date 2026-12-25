@@ -1,0 +1,13 @@
+{
+  "title": "Neon Protocol",
+  "author": "Lucía Fernández",
+  "description": "A 2D platformer built with Godot 4. Made during the final jam of the course.",
+  "youtube": "https://www.youtube.com/watch?v=DEMO016xx",
+  "download": "https://example.com/downloads/neon-protocol.zip",
+  "images": [
+    "assets/neon-protocol-1.png",
+    "assets/neon-protocol-2.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 116
+}

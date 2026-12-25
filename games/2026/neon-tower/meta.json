@@ -1,0 +1,13 @@
+{
+  "title": "Neon Tower",
+  "author": "Elenavid Gil",
+  "description": "A puzzle game built with Godot 4. Made during the final jam of the course.",
+  "youtube": "https://www.youtube.com/watch?v=DEMO010xx",
+  "download": "https://example.com/downloads/neon-tower.zip",
+  "images": [
+    "assets/neon-tower-1.png",
+    "assets/neon-tower-2.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 110
+}

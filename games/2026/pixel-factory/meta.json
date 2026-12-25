@@ -1,0 +1,12 @@
+{
+  "title": "Pixel Factory",
+  "author": "Ana Pérez",
+  "description": "A 2D platformer built with Godot 4. Made during the final jam of the course.",
+  "youtube": "https://www.youtube.com/watch?v=DEMO024xx",
+  "download": "",
+  "images": [
+    "assets/pixel-factory-1.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 124
+}

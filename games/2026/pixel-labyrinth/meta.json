@@ -1,0 +1,14 @@
+{
+  "title": "Pixel Labyrinth",
+  "author": "Andrés Rubio",
+  "description": "A tower defense built with Godot 5. Features procedural levels and gamepad support.",
+  "youtube": "",
+  "download": "https://example.com/downloads/pixel-labyrinth.zip",
+  "images": [
+    "assets/pixel-labyrinth-1.png",
+    "assets/pixel-labyrinth-2.png",
+    "assets/pixel-labyrinth-3.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 123
+}

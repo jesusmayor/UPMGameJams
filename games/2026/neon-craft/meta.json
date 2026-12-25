@@ -1,0 +1,12 @@
+{
+  "title": "Neon Craft",
+  "author": "Irene Molina",
+  "description": "A puzzle game built with Godot 4. Made during the final jam of the course.",
+  "youtube": "https://www.youtube.com/watch?v=DEMO018xx",
+  "download": "",
+  "images": [
+    "assets/neon-craft-1.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 118
+}

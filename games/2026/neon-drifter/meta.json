@@ -1,0 +1,14 @@
+{
+  "title": "Neon Drifter",
+  "author": "Marta Ruiz",
+  "description": "A puzzle game built with Godot 4. Made during the final jam of the course.",
+  "youtube": "https://www.youtube.com/watch?v=DEMO002xx",
+  "download": "https://example.com/downloads/neon-drifter.zip",
+  "images": [
+    "assets/neon-drifter-1.png",
+    "assets/neon-drifter-2.png",
+    "assets/neon-drifter-3.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 102
+}

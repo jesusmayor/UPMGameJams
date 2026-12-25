@@ -1,0 +1,12 @@
+{
+  "title": "Neon Labyrinth",
+  "author": "Diego Torres",
+  "description": "A roguelite built with Godot 5. Features procedural levels and gamepad support.",
+  "youtube": "",
+  "download": "",
+  "images": [
+    "assets/neon-labyrinth-1.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 103
+}

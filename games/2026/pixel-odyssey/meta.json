@@ -1,0 +1,13 @@
+{
+  "title": "Pixel Odyssey",
+  "author": "Lucía Fernández",
+  "description": "A idle sim built with Godot 4. Made during the final jam of the course.",
+  "youtube": "https://www.youtube.com/watch?v=DEMO028xx",
+  "download": "https://example.com/downloads/pixel-odyssey.zip",
+  "images": [
+    "assets/pixel-odyssey-1.png",
+    "assets/pixel-odyssey-2.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 128
+}

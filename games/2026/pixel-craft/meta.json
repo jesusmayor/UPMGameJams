@@ -1,0 +1,14 @@
+{
+  "title": "Pixel Craft",
+  "author": "Marta Ruiz",
+  "description": "A twin-stick shooter built with Godot 4. Made during the final jam of the course.",
+  "youtube": "https://www.youtube.com/watch?v=DEMO038xx",
+  "download": "https://example.com/downloads/pixel-craft.zip",
+  "images": [
+    "assets/pixel-craft-1.png",
+    "assets/pixel-craft-2.png",
+    "assets/pixel-craft-3.png"
+  ],
+  "date": "2026-12-25",
+  "issue": 138
+}
