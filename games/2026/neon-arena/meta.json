@@ -4,6 +4,7 @@
   "description": "A twin-stick shooter built with Godot 4. Made during the final jam of the course.",
   "youtube": "https://www.youtube.com/watch?v=DEMO014xx",
   "download": "https://example.com/downloads/neon-arena.zip",
+  "git": "https://github.com/example/neon-arena",
   "images": [
     "assets/neon-arena-1.png",
     "assets/neon-arena-2.png",

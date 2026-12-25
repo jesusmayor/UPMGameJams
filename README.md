@@ -49,6 +49,7 @@ Every game is a folder with a `meta.json` you can edit directly:
   "description": "A fast 2D platformer made with Godot.",
   "youtube": "https://www.youtube.com/watch?v=xxxx",
   "download": "https://itch.io/xxx",
+  "git": "https://github.com/xxx/my-game",
   "images": ["assets/neon-runner-1.png"],
   "date": "2026-12-25",
   "issue": 12

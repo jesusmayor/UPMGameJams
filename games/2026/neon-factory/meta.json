@@ -4,6 +4,7 @@
   "description": "A idle sim built with Godot 4. Made during the final jam of the course.",
   "youtube": "https://www.youtube.com/watch?v=DEMO004xx",
   "download": "https://example.com/downloads/neon-factory.zip",
+  "git": "https://github.com/example/neon-factory",
   "images": [
     "assets/neon-factory-1.png",
     "assets/neon-factory-2.png"

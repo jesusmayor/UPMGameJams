@@ -4,6 +4,7 @@
   "description": "A idle sim built with Godot 4. Made during the final jam of the course.",
   "youtube": "https://www.youtube.com/watch?v=DEMO036xx",
   "download": "",
+  "git": "https://github.com/example/pixel-protocol",
   "images": [
     "assets/pixel-protocol-1.png"
   ],

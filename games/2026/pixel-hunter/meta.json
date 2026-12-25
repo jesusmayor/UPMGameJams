@@ -4,6 +4,7 @@
   "description": "A metroidvania built with Godot 5. Features procedural levels and gamepad support.",
   "youtube": "",
   "download": "https://example.com/downloads/pixel-hunter.zip",
+  "git": "https://github.com/example/pixel-hunter",
   "images": [
     "assets/pixel-hunter-1.png",
     "assets/pixel-hunter-2.png",

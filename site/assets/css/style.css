@@ -178,13 +178,14 @@ a:hover { text-decoration: underline; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
 }
 
 .card {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: stretch;
   text-align: left;
   background: var(--bg-soft);
   border: 1px solid var(--border);
@@ -199,7 +200,8 @@ a:hover { text-decoration: underline; }
 .card:hover { transform: translateY(-3px); border-color: var(--accent); }
 
 .card-thumb {
-  width: 100%;
+  width: 320px;
+  flex: 0 0 320px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: var(--bg-softer);
@@ -208,7 +210,8 @@ a:hover { text-decoration: underline; }
 }
 
 .card-fallback {
-  width: 100%;
+  width: 320px;
+  flex: 0 0 320px;
   aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
@@ -217,6 +220,13 @@ a:hover { text-decoration: underline; }
   font-weight: 800;
   color: var(--accent);
   background: linear-gradient(135deg, var(--bg-softer), #232a35);
+}
+
+.card-body { flex: 1; min-width: 0; }
+
+@media (max-width: 640px) {
+  .card { flex-direction: column; }
+  .card-thumb, .card-fallback { width: 100%; flex: none; }
 }
 
 .card-body { padding: 0.8rem 0.9rem 1rem; }
@@ -313,7 +323,8 @@ a:hover { text-decoration: underline; }
 .modal-info h2 { margin: 0 0 0.2rem; }
 .modal-author { color: var(--text-dim); margin: 0 0 0.8rem; font-size: 0.9rem; }
 .modal-desc { white-space: pre-wrap; }
-.modal-info .btn { margin-top: 0.6rem; }
+.modal-links { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.modal-links .btn { margin-top: 0; }
 
 .form {
   max-width: 640px;

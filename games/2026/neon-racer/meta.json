@@ -4,6 +4,7 @@
   "description": "A twin-stick shooter built with Godot 4. Made during the final jam of the course.",
   "youtube": "https://www.youtube.com/watch?v=DEMO006xx",
   "download": "",
+  "git": "https://github.com/example/neon-racer",
   "images": [
     "assets/neon-racer-1.png"
   ],

@@ -45,6 +45,7 @@ async function main() {
   const description = String(data.description || "").trim().slice(0, 2000);
   const youtube = String(data.youtube || "").trim().slice(0, 500);
   const download = String(data.download || "").trim().slice(0, 500);
+  const git = String(data.git || "").trim().slice(0, 500);
   let year = String(data.year || "").trim();
 
   if (!title || !author) fail("Title and author are required.");
@@ -82,6 +83,7 @@ async function main() {
     description,
     youtube,
     download,
+    git,
     images,
     date: new Date().toISOString().slice(0, 10),
     issue: Number(process.env.ISSUE_NUMBER || 0),

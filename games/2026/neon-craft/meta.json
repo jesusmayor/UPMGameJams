@@ -4,6 +4,7 @@
   "description": "A puzzle game built with Godot 4. Made during the final jam of the course.",
   "youtube": "https://www.youtube.com/watch?v=DEMO018xx",
   "download": "",
+  "git": "https://github.com/example/neon-craft",
   "images": [
     "assets/neon-craft-1.png"
   ],

@@ -9,6 +9,7 @@
   var descEl = document.getElementById("f-desc");
   var youtubeEl = document.getElementById("f-youtube");
   var downloadEl = document.getElementById("f-download");
+  var gitEl = document.getElementById("f-git");
   var previewEl = document.getElementById("preview-body");
 
   var years = (window.GAME_DATA && window.GAME_DATA.years) || [];
@@ -28,7 +29,8 @@
       year: yearEl.value,
       description: descEl.value.trim(),
       youtube: youtubeEl.value.trim(),
-      download: downloadEl.value.trim()
+      download: downloadEl.value.trim(),
+      git: gitEl.value.trim()
     };
   }
 
@@ -50,7 +52,7 @@
     previewEl.textContent = issueBody(p);
   }
 
-  [titleEl, authorEl, yearEl, descEl, youtubeEl, downloadEl].forEach(function (el) {
+  [titleEl, authorEl, yearEl, descEl, youtubeEl, downloadEl, gitEl].forEach(function (el) {
     el.addEventListener("input", updatePreview);
     el.addEventListener("change", updatePreview);
   });

@@ -11,6 +11,7 @@
   var modalAuthor = document.getElementById("modal-author");
   var modalDesc = document.getElementById("modal-desc");
   var modalDownload = document.getElementById("modal-download");
+  var modalGit = document.getElementById("modal-git");
   var modalVideo = document.getElementById("modal-video");
   var modalImg = document.getElementById("modal-img");
   var modalThumbs = document.getElementById("modal-thumbs");
@@ -140,6 +141,14 @@
     } else {
       modalDownload.hidden = true;
       modalDownload.removeAttribute("href");
+    }
+
+    if (game.git) {
+      modalGit.hidden = false;
+      modalGit.href = game.git;
+    } else {
+      modalGit.hidden = true;
+      modalGit.removeAttribute("href");
     }
 
     modalVideo.innerHTML = "";
