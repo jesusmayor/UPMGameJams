@@ -269,7 +269,25 @@
   var nightEl = d.querySelector("[data-night]"), campEl = d.querySelector("[data-camp]");
   var demoEl = d.querySelector("[data-demo]");
   var moonOpen = !!d.querySelector(".page-hero") && window.innerWidth > 900;
-  var anchors = Array.prototype.slice.call(d.querySelectorAll("[data-drone]"));
+  function anchorFromEl(el) {
+    var spec = (W < 240 && el.getAttribute("data-drone-sm")) || el.getAttribute("data-drone") || "1,0.5";
+    var head = el.classList.contains("sec-head") ? el.querySelector("h2") : el.hasAttribute("data-hero") ? el.querySelector("h1") : null;
+    var p = spec.split(",").map(parseFloat);
+    return { r: docRect(head || el, !!head), fx: p[0], fy: p[1], dx: p[2] || 0, dy: p[3] || 0, camp: el.hasAttribute("data-camp"),
+      read: el.hasAttribute("data-read"), home: el.hasAttribute("data-drone-home") };
+  }
+  function buildAnchors() {
+    var list = [];
+    var hero = d.querySelector(".hero[data-drone]");
+    if (hero) list.push(anchorFromEl(hero));
+    var cards = d.querySelectorAll("#game-grid .card");
+    for (var i = 0; i < cards.length; i++) {
+      list.push({ r: docRect(cards[i]), fx: 0, fy: 0.5, dx: 0, dy: 0, side: i % 2 === 0 ? "right" : "left" });
+    }
+    var camp = d.querySelector(".camp-zone[data-drone]");
+    if (camp) list.push(anchorFromEl(camp));
+    return list;
+  }
   function docRect(el, textOnly) {
     var r = el.getBoundingClientRect();
     if (textOnly && el.firstChild) {
@@ -284,13 +302,7 @@
       night: nightEl ? docRect(nightEl).top : 0,
       camp: campEl ? docRect(campEl) : null,
       demo: demoEl ? docRect(demoEl) : null,
-      anchors: anchors.map(function (el) {
-        var spec = (W < 240 && el.getAttribute("data-drone-sm")) || el.getAttribute("data-drone") || "1,0.5";
-        var head = el.classList.contains("sec-head") ? el.querySelector("h2") : el.hasAttribute("data-hero") ? el.querySelector("h1") : null;
-        var p = spec.split(",").map(parseFloat);
-        return { r: docRect(head || el, !!head), fx: p[0], fy: p[1], dx: p[2] || 0, dy: p[3] || 0, camp: el.hasAttribute("data-camp"),
-          read: el.hasAttribute("data-read"), home: el.hasAttribute("data-drone-home") };
-      }),
+      anchors: buildAnchors(),
       nearMin: nearFloor()
     };
   }
@@ -317,25 +329,49 @@
     sleeping: false, override: null, overrideUntil: 0, zT: 0 };
   var dev = null, camp = null;
   function setMood(m, dur) { drone.mood = m; drone.moodUntil = time + (dur || 1); }
+  function sideGoalRect(r, side, fx, fy, dx, dy) {
+    var x;
+    if (side === "left") x = r.left / S + 4;
+    else if (side === "right") x = r.right / S - 20;
+    else x = (r.left + r.width * fx) / S + dx;
+    var y = (r.top - scrollY + r.height * fy) / S + dy - 7;
+    return { x: clamp(x, 6, W - 20), y: clamp(y, 6, H - 16) };
+  }
+  function sideGoal(el, side) {
+    var cr = el.getBoundingClientRect();
+    return sideGoalRect({ left: cr.left, right: cr.right, top: cr.top + scrollY, height: cr.height, width: cr.width }, side, 0, 0.5, 0, 0);
+  }
   function droneGoal() {
     if (drone.override && time < drone.overrideUntil) {
       var o = drone.override;
       if (!o.el) return o;
       var cr = o.el.getBoundingClientRect();
-      if (cr.bottom > 0 && cr.top < window.innerHeight) return { x: clamp(cr.right / S - 19, 4, W - 20), y: clamp(cr.top / S - 14, 4, H - 16), perch: true };
+      if (cr.bottom > 0 && cr.top < window.innerHeight) return sideGoal(o.el, o.side || "right");
       drone.override = null;
     }
     drone.override = null;
     if (!geo || !geo.anchors.length) return { x: W * 0.7, y: H * 0.3 };
-    var vh = window.innerHeight, best = geo.anchors[0];
-    for (var i = 0; i < geo.anchors.length; i++) if (geo.anchors[i].r.top - scrollY < vh * 0.62) best = geo.anchors[i];
+    var vh = window.innerHeight, best = null, bestDist = 1e9, i;
+    for (i = 0; i < geo.anchors.length; i++) {
+      var a = geo.anchors[i];
+      var top = a.r.top - scrollY, bottom = a.r.bottom - scrollY;
+      if (bottom < 0 || top > vh) continue;
+      var dist = Math.abs((top + bottom) / 2 - vh / 2);
+      if (dist < bestDist) { bestDist = dist; best = a; }
+    }
+    if (!best) {
+      best = geo.anchors[0];
+      for (i = 0; i < geo.anchors.length; i++) if (geo.anchors[i].r.top - scrollY < vh * 0.62) best = geo.anchors[i];
+    }
     // at home it keeps the developer company
     if (best.home && dev && dev.y > 8 && dev.y < H - 4) return { x: clamp(dev.x - 33, 4, W - 20), y: clamp(dev.y - 11, 4, H - 16), home: true };
     // until the shore has loaded, wait low on the right where the developer will appear
     if (best.home && !dev && scrollY < window.innerHeight * 0.5) return { x: W * 0.72, y: H * 0.8, home: true };
-    var x = (best.r.left + best.r.width * best.fx) / S + best.dx, y = vy(best.r.top + best.r.height * best.fy) + best.dy;
-    if (best.camp && camp) { x = camp.rest[0]; y = camp.rest[1]; }
-    return { x: clamp(x, 6, W - 20), y: clamp(y, 6, H - 16), camp: best.camp && !!camp, read: best.read };
+    if (best.camp && camp) return { x: camp.rest[0], y: camp.rest[1], camp: true };
+    var goal = sideGoalRect(best.r, best.side, best.fx, best.fy, best.dx, best.dy);
+    goal.camp = best.camp && !!camp;
+    goal.read = best.read;
+    return goal;
   }
   function updateDrone(dt) {
     var goal = droneGoal();
@@ -366,10 +402,6 @@
     if (time > drone.moodUntil) drone.mood = drone.sleeping ? "sleepy" : goal.read ? "reading" : "idle";
     var near = Math.hypot(mouse.px - (drone.x + 8), mouse.py - (drone.y + 7));
     if (drone.sleeping && near < 30 && drone.mood === "sleepy") { setMood("happy", 1.2); drone.hop = 0.25; }
-    if (!drone.sleeping && mouse.still > 2.5 && near < 50 && !drone.flight && !drone.override) {
-      drone.override = { x: drone.x + clamp(mouse.px - drone.x - 8, -6, 6), y: drone.y + clamp(mouse.py - drone.y - 7, -6, 6) };
-      drone.overrideUntil = time + 1.5; setMood("wide", 1.5);
-    }
     if (drone.sleeping && !reduce && time > drone.zT) { drone.zT = time + 3; zs.push({ x: drone.x + 14, y: drone.y - 2, life: 1.6 }); }
   }
   function drawDrone(g) {
@@ -429,6 +461,14 @@
     mouse.px = e.clientX / S; mouse.py = e.clientY / S; mouse.still = 0;
   }, { passive: true });
   window.addEventListener("resize", debounce(function () { if (resize(false)) requestFrame(); }, 120));
+  d.addEventListener("world:hover", function (e) {
+    var det = e.detail;
+    if (!det || !det.el) { drone.override = null; drone.overrideUntil = 0; requestFrame(); return; }
+    drone.override = { el: det.el, side: det.side };
+    drone.overrideUntil = time + 4;
+    requestFrame();
+  });
+  d.addEventListener("world:invalidate", function () { geo = null; requestFrame(); });
   function debounce(fn, ms) { var tm; return function () { clearTimeout(tm); tm = setTimeout(fn, ms); }; }
 
   /* ---------- the frame ---------- */

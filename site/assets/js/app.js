@@ -63,7 +63,8 @@
     gridEl.innerHTML = "";
     var games = filteredGames();
     emptyEl.hidden = games.length > 0;
-    games.forEach(function (game) {
+    games.forEach(function (game, idx) {
+      var side = idx % 2 === 0 ? "right" : "left";
       var card = document.createElement("button");
       card.type = "button";
       card.className = "card";
@@ -103,8 +104,15 @@
       card.appendChild(body);
 
       card.addEventListener("click", function () { openModal(game); });
+      card.addEventListener("mouseenter", function () {
+        card.dispatchEvent(new CustomEvent("world:hover", { detail: { el: card, side: side } }));
+      });
+      card.addEventListener("mouseleave", function () {
+        card.dispatchEvent(new CustomEvent("world:hover", { detail: null }));
+      });
       gridEl.appendChild(card);
     });
+    document.dispatchEvent(new CustomEvent("world:invalidate"));
   }
 
   function fallbackEl(game) {
