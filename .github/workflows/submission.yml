@@ -37,25 +37,4 @@ jobs:
           TITLE: ${{ steps.process.outputs.title }}
           YEAR: ${{ steps.process.outputs.year }}
           SLUG: ${{ steps.process.outputs.slug }}
-        run: |
-          if [ "$STATUS" != "ok" ]; then
-            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "$MESSAGE"
-            exit 0
-          fi
-          BRANCH="submission/${ISSUE_NUMBER}-${SLUG}"
-          if [ -n "$(gh pr list --head "$BRANCH" --state all --json number --jq '.[].number')" ]; then
-            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "A pull request already exists for this submission."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add "games/${YEAR}/${SLUG}"
-          git commit -m "Add submission: ${TITLE} (${YEAR})"
-          git push -u origin "$BRANCH"
-          PR_URL=$(gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "[${YEAR}] ${TITLE} (issue #${ISSUE_NUMBER})" \
-            --body "Student game submission. Review the files under \`games/${YEAR}/${SLUG}/\` and merge to publish. Source issue: #${ISSUE_NUMBER}.")
-          gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Submission received. Review and merge the pull request to publish your game: ${PR_URL}"
+        run: node scripts/create_pr.js
