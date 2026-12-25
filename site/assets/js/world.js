@@ -373,23 +373,39 @@
     goal.read = best.read;
     return goal;
   }
+  function planFlight(goal) {
+    var dist = Math.hypot(goal.x - drone.x, goal.y - drone.y);
+    drone.flight = {
+      fx: drone.x,
+      fy: drone.y,
+      gx: goal.x + (Math.random() * 8 - 4),
+      gy: goal.y + (Math.random() * 6 - 3),
+      t: 0,
+      dur: clamp(0.45 + dist / 320, 0.45, 2.2),
+      lift: 10 + Math.min(26, dist / 14)
+    };
+  }
   function updateDrone(dt) {
+    if (drone.override && drone.override.el && drone.override.el.matches(":hover")) drone.overrideUntil = time + 0.6;
     var goal = droneGoal();
     drone.sleeping = !!goal.camp && Math.abs(drone.y - goal.y) < 1.5 && Math.abs(drone.x - goal.x) < 1.5;
     if (!drone.init || reduce) { drone.x = goal.x; drone.y = goal.y; drone.init = true; drone.flight = null; }
     var far = Math.hypot(goal.x - drone.x, goal.y - drone.y);
-    if (!drone.flight && far > 6) {
-      var dur = clamp(0.6 + far / 260, 0.6, 1.25);
-      drone.flight = { fx: drone.x, fy: drone.y, t: 0, dur: dur, lift: 14 + Math.min(14, far / 12) };
-    }
     var px = drone.x;
     if (drone.flight) {
       var f = drone.flight;
-      f.t += dt / f.dur;
-      var k = ease(clamp(f.t, 0, 1)), cx = (f.fx + goal.x) / 2, cy = Math.min(f.fy, goal.y) - f.lift, a = 1 - k;
-      drone.x = a * a * f.fx + 2 * a * k * cx + k * k * goal.x;
-      drone.y = a * a * f.fy + 2 * a * k * cy + k * k * goal.y;
-      if (f.t >= 1) { drone.flight = null; drone.hop = 0.12; }
+      if (Math.hypot(f.gx - goal.x, f.gy - goal.y) > 20) {
+        planFlight(goal);
+      } else {
+        f.t += dt / f.dur;
+        var k = ease(clamp(f.t, 0, 1)), a = 1 - k;
+        var cx = (f.fx + f.gx) / 2, cy = Math.min(f.fy, f.gy) - f.lift;
+        drone.x = a * a * f.fx + 2 * a * k * cx + k * k * f.gx;
+        drone.y = a * a * f.fy + 2 * a * k * cy + k * k * f.gy;
+        if (f.t >= 1) { drone.flight = null; drone.hop = 0.12; }
+      }
+    } else if (far > 6) {
+      planFlight(goal);
     } else {
       drone.x += (goal.x - drone.x) * Math.min(1, dt * 12);
       drone.y += (goal.y - drone.y) * Math.min(1, dt * 12);

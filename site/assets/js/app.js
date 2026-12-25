@@ -105,10 +105,10 @@
 
       card.addEventListener("click", function () { openModal(game); });
       card.addEventListener("mouseenter", function () {
-        card.dispatchEvent(new CustomEvent("world:hover", { detail: { el: card, side: side } }));
+        card.dispatchEvent(new CustomEvent("world:hover", { detail: { el: card, side: side }, bubbles: true }));
       });
       card.addEventListener("mouseleave", function () {
-        card.dispatchEvent(new CustomEvent("world:hover", { detail: null }));
+        card.dispatchEvent(new CustomEvent("world:hover", { detail: null, bubbles: true }));
       });
       gridEl.appendChild(card);
     });
