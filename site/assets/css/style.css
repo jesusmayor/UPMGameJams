@@ -409,3 +409,9 @@ a:hover { text-decoration: underline; }
   border-top: 1px solid var(--border);
   background: rgba(13, 17, 23, 0.6);
 }
+.footer-note {
+  width: 100%;
+  text-align: center;
+  font-size: 0.8rem;
+  margin: 0.6rem 0 0;
+}
