@@ -18,9 +18,8 @@ games/                    one folder per game, the source of truth
     assets/               images referenced by meta.json
 scripts/
   build_manifest.js       scans games/ and generates data.js for the site
-  process_submission.js   parses a submission issue, downloads images, writes meta.json
+  import_issue.js         local-only (gitignored): issue -> games/<year>/<slug>/
 .github/workflows/
-  submission.yml          issue -> pull request with the game files
   pages.yml               builds the site and deploys it to GitHub Pages
 ```
 
@@ -29,14 +28,14 @@ scripts/
 Students never touch the repository directly.
 
 1. A student fills the form at `submit.html` and presses **Create GitHub Issue**.
-2. They drag & drop screenshots into the issue body and submit it.
-3. The `submission.yml` workflow parses the issue, downloads the images
-   (only from `github.com/user-attachments`), writes `games/<year>/<slug>/meta.json`
-   and opens a **pull request** with the files already in the correct year folder.
-4. You review the PR diff and merge it. Merging publishes the game: the
-   `pages.yml` workflow rebuilds and deploys the site.
+2. They drag & drop their media (slides as images or screenshots) into the issue
+   body and submit it. The issue is just the inbox.
+3. You import it locally with `node scripts/import_issue.js <issue-number>`
+   (untracked tool, kept out of the repo via `.gitignore`): it downloads the
+   images from the issue and writes `games/<year>/<slug>/meta.json` + `assets/`.
+4. Review the folder, tweak `meta.json` if needed, commit and push to publish.
 
-If you prefer to reject a submission, just close the PR (and optionally the issue).
+To reject a submission, just close the issue.
 
 ## Editing games by hand
 

@@ -382,8 +382,8 @@ a:hover { text-decoration: underline; }
   outline: 2px solid var(--accent);
   outline-offset: -1px;
 }
+.form-note { color: var(--text-dim); font-size: 0.9rem; margin: 0; max-width: 640px; }
 .form-actions { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
-.form-hint { color: var(--text-dim); font-size: 0.85rem; max-width: 380px; }
 
 .preview { margin-top: 2rem; max-width: 640px; }
 .preview h2 { font-size: 1.1rem; }
