@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <canvas class="world" data-world="lite" aria-hidden="true"></canvas>
   <header class="nav">
     <a class="brand" href="index.html">
       <span class="brand-mark">UPM</span>
@@ -21,7 +22,7 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero page-hero">
       <h1>Submit your game</h1>
       <p>Fill in the form and press <strong>Create GitHub Issue</strong>. You need a free GitHub account. Then <strong>drag &amp; drop your screenshots</strong> into the issue and submit it. The course staff reviews the automatic pull request and merges it to publish your game.</p>
     </section>
@@ -72,5 +73,6 @@
 
   <script src="data.js"></script>
   <script src="assets/js/submit.js"></script>
+  <script src="assets/js/world.js" defer></script>
 </body>
 </html>

@@ -69,6 +69,13 @@ automatically once it contains at least one game.
 Enable GitHub Pages for this repository with **Source: GitHub Actions**
 (Settings → Pages). After that, every push to `main` deploys automatically.
 
+## Credits
+
+The pixel-art world background (`site/assets/js/world.js` and the art in
+`site/assets/art/`) is ported from
+[gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills),
+licensed under Apache-2.0.
+
 ## Local preview
 
 ```powershell
