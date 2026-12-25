@@ -213,6 +213,16 @@
     renderGrid();
   });
 
+  var copyBtn = document.getElementById("copy-repo");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var cmd = "git clone https://github.com/jesusmayor/UPMGameJams.git";
+      if (navigator.clipboard) navigator.clipboard.writeText(cmd);
+      copyBtn.textContent = "Copied";
+      setTimeout(function () { copyBtn.textContent = "Copy"; }, 1500);
+    });
+  }
+
   renderTabs();
   renderGrid();
 })();
