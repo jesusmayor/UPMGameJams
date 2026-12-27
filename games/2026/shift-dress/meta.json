@@ -1,0 +1,15 @@
+{
+  "title": "Shift Dress",
+  "author": "Miguel Aceituno Pliego, Omar Bakali El Maimouni, Andrés Felipe Mora Hernández, Víctor Pastor López, Pablo Vera Hernández",
+  "description": "In SHIFT Dress, you play as a lavender haute couture dress that comes to life at midnight inside a forgotten fitting room. Since you have no hands or feet, you don’t move by walking: you must anchor the neckline (↑) or the hem of the skirt (↓) and sway with ←/→ in a zigzag motion that requires precision with every turn. Starting from the initial Boutique, you’ll have to make your way through shelves and mud puddles until you dress the Target Mannequin and unlock the exit door, always taking care to keep your fabric intact. As you progress, the tension escalates: in The Workshop, you dodge The Dressmaker and her golden scissors while making use of bars of soap or the Boutique Washing Machine; after descending by freight elevator to the Dye Caves, you’ll avoid lava pools that set the dress on fire—forcing you to submerge yourself in a Spring Basin—and the security guard with a taser in procedurally generated maps; finally, in the Sanctuary of the Primordial Dyes, you slip through the shadows with the help of an Invisibility Cloak to activate the four elemental crystals while the Amethyst Golem recalculates real-time routes using Navigation Mesh (A*). Your ultimate goal: to arrive as flawless as possible at the grand mannequin of the Grand Gala.",
+  "youtube": "",
+  "download": "",
+  "git": "https://github.com/pablosnow26/shift-dress",
+  "images": [
+    "assets/shift-dress-1.jpg",
+    "assets/shift-dress-2.jpg",
+    "assets/shift-dress-3.png"
+  ],
+  "date": "2026-12-27",
+  "issue": 5
+}
