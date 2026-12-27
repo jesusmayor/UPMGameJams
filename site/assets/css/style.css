@@ -56,7 +56,7 @@ html:not(.has-world) .page-hero {
 .how li { color: var(--text-dim); }
 .how li strong { color: var(--text); }
 
-.camp-zone { min-height: 140px; }
+.camp-zone { min-height: 440px; }
 
 * { box-sizing: border-box; }
 
